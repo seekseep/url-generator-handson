@@ -18,6 +18,12 @@ title: リンクを要素として作る
 
 > **今回さわるファイル:** `index.html` の出力部分を書き換える
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 文字列でタグを組み立てている
 
 いまリンクを作っているのはこの1行です。
@@ -63,23 +69,7 @@ link.setAttribute('target', '_blank');
 
 リンクに表示する文字を入れて、出力先に差し込みます。
 
-:::code[`<script>` のクリック処理の終わり]{filepath=index.html offset=106 newOffset=106}
-```js
-    const url = 'docs.html?' + params.toString();
-
--   result.innerHTML = '<a href="' + url + '" target="_blank">' + url + '</a>';
-+   // リンクも文字列で組み立てるのをやめ、要素として作る。
-+   const link = document.createElement('a');
-+   link.setAttribute('href', url);
-+   link.setAttribute('target', '_blank');
-+   link.textContent = url;
-+
-+   // 前に作ったリンクが残らないように、中身を空にしてから入れる。
-+   result.textContent = '';
-+   result.append(link);
-  });
-```
-:::
+::diff{file="example/index.html"}
 
 `append` は、要素の中に別の要素を追加する命令です。**追加**なので、
 `result.textContent = ''` で空にしておかないと、押すたびにリンクが下に増えていきます。
@@ -116,4 +106,10 @@ link.setAttribute('target', '_blank');
 前の節と同じように、生成したリンクを押すと `docs.html` が開けば成功です。
 何度押してもリンクが1本のままであることも確かめてください。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

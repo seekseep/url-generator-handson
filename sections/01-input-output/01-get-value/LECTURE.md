@@ -141,4 +141,10 @@ Console に赤い文字でエラーが出ていたら、だいたい次のどれ
 
 `index.html` を Edge で開き、`F12` → Console に `月次報告` と出ていれば成功です。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

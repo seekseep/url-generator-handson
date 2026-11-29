@@ -18,6 +18,12 @@ title: 生成したURLをリンクにする
 
 > **今回さわるファイル:** `index.html` の出力部分を書き換える
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 文字列のままでは使いにくい
 
 いまの出力は `textContent` で書き込んだ、ただの文字です。
@@ -31,16 +37,7 @@ URL の形をしていても、ブラウザはそれをリンクとして扱い�
 第1章の最後に出てきた `innerHTML` を使います。`textContent` は渡した文字列を文字として置きますが、
 `innerHTML` は**タグとして解釈**します。
 
-:::code[`<script>` の中]{filepath=index.html offset=28 newOffset=28}
-```js
-  generateButton.addEventListener('click', () => {
-    const url = 'docs.html?title=' + titleInput.value;
-
--   result.textContent = url;
-+   result.innerHTML = '<a href="' + url + '" target="_blank">' + url + '</a>';
-  });
-```
-:::
+::diff{file="example/index.html"}
 
 右辺は文字列の足し算です。`url` が `docs.html?title=月次報告` なら、つなげた結果はこうなります。
 
@@ -95,4 +92,10 @@ URL の形をしていても、ブラウザはそれをリンクとして扱い�
 「生成」を押すとリンクが出て、クリックすると `docs.html` が別タブで開き、
 渡した件名が表に出れば成功です。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

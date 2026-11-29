@@ -18,6 +18,12 @@ title: FormData でまとめて取り出す
 
 > **今回さわるファイル:** `index.html` の取り出し部分を書き換える
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 入力欄の数だけ同じ行が並んでいる
 
 いまの `<script>` には、同じ形が4回ずつ出てきます。
@@ -163,4 +169,10 @@ const params = new URLSearchParams(new FormData(searchForm));
 いくつかの項目だけ入力して「生成」を押し、入力した項目だけが URL に入れば成功です。
 `required` と Enter も、前の節のまま効いています。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

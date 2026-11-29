@@ -18,6 +18,12 @@ title: パラメータが1つのURLを作る
 
 > **今回さわるファイル:** `index.html` の `id` を変え、URL を組み立てる
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 作りたい URL の形
 
 検索システムに値を渡す URL は、3つの部分からできています。
@@ -67,68 +73,18 @@ ZIP の中には `index.html` も入っています（この節の完成版）�
 `docs.html` の中身は、第3章で読みます。いまは「受け取る側のページがある」とだけ分かっていれば十分です。
 :::
 
-## まず固定の文字列を出す
+## 件名を URL に差し込む
 
 `id` を `myInput` から `title` に変えます。キー名と同じにしておくと、あとで対応が追いやすくなります。
-ボタンの文言も「表示」から「生成」に変えます。
+ボタンの文言は「表示」から「生成」に、出力先の文言は「入力した値」から「生成されたURL」に変えます。
+`<script>` 側も変えた `id` に合わせ、`docs.html?title=` のうしろに入力値をつないだ URL を表示します。
 
-:::code[`<input>` と `<button>`]{filepath=index.html offset=10 newOffset=10}
-```html
-  <p>
-    件名
--   <input id="myInput" value="月次報告" />
-+   <input id="title" value="月次報告" />
-  </p>
-
-  <p>
--   <button id="showButton">表示</button>
-+   <button id="generateButton">生成</button>
-  </p>
-```
-:::
-
-出力先の文言も「入力した値」から「生成されたURL」に変えておきます。
-
-`<script>` 側も、変えた `id` に合わせます。まずは URL の形を確かめるために、
-固定の文字列をそのまま出してみます。
-
-:::code[`<script>` の中]{filepath=index.html offset=24 newOffset=24}
-```js
-- const myInput = document.getElementById('myInput');
-- const showButton = document.getElementById('showButton');
-+ const titleInput = document.getElementById('title');
-+ const generateButton = document.getElementById('generateButton');
-  const result = document.getElementById('result');
-
-- showButton.addEventListener('click', () => {
--   result.textContent = myInput.value;
-+ generateButton.addEventListener('click', () => {
-+   result.textContent = 'docs.html?title=月次報告';
-  });
-```
-:::
-
-押すと `docs.html?title=月次報告` と表示されます。まだ入力欄は使っていません。
+::diff{file="example/index.html"}
 
 :::notice
 変数名を `titleInput` にしたのは、`id` の `title` と区別するためです。
 `title` という名前は HTML の `<title>` とも紛らわしいので、要素を入れる変数には
 `〜Input` を付けておきます。
-:::
-
-## 入力値を差し込む
-
-固定で書いていた「月次報告」のところを、入力された文字列に置き換えます。
-
-:::code[`<script>` の中]{filepath=index.html offset=28 newOffset=28}
-```js
-  generateButton.addEventListener('click', () => {
--   result.textContent = 'docs.html?title=月次報告';
-+   const url = 'docs.html?title=' + titleInput.value;
-+
-+   result.textContent = url;
-  });
-```
 :::
 
 `+` は文字列どうしをつなぐ演算子です。`'docs.html?title='` という固定部分のうしろに、
@@ -143,4 +99,10 @@ ZIP の中には `index.html` も入っています（この節の完成版）�
 
 まだ文字列が出るだけで、クリックしても何も起きません。次の節でリンクにします。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::
