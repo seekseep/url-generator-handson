@@ -18,6 +18,12 @@ title: URLSearchParams に置き換える
 
 > **今回さわるファイル:** `index.html` の組み立て部分を書き換える
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 文字列結合でつらかったこと
 
 第2章の終わりで、2つの問題が残りました。
@@ -64,31 +70,9 @@ title: URLSearchParams に置き換える
 
 `let query = ''` から始まる組み立てを、まるごと書き換えます。
 
-:::code[`<script>` のクリック処理]{filepath=index.html offset=87 newOffset=86}
-```js
--   let query = '';
-+   // クエリ文字列を組み立てる道具。
-+   // 「&」でつなぐのも、空白や日本語の変換も URLSearchParams がやってくれる。
-+   const params = new URLSearchParams();
+::diff{file="example/index.html"}
 
-    if (deptInput.value !== '') {
--     if (query !== '') {
--       query = query + '&';
--     }
--     query = query + 'dept=' + deptInput.value;
-+     params.append('dept', deptInput.value);
-    }
-```
-:::
-
-残り3つの `if` も同じように書き換えます。最後に文字列にします。
-
-:::code[`<script>` のクリック処理の終わり]{filepath=index.html offset=119 newOffset=106}
-```js
--   const url = 'docs.html?' + query;
-+   const url = 'docs.html?' + params.toString();
-```
-:::
+4つの `if` をどれも `params.append` に書き換え、最後に `params.toString()` で文字列にしています。
 
 使っているのは2つだけです。
 
@@ -149,4 +133,10 @@ params.forEach((value, key) => {
 第2章と同じように動けば成功です。見た目も操作も変わりません。
 変わったのは、生成される URL の記号の扱いと、コードの短さだけです。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

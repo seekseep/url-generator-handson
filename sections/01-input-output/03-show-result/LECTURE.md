@@ -20,6 +20,12 @@ Console に出せるようになりましたが、それを見るのは作って
 
 > **今回さわるファイル:** `index.html` に出力先を足す
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## Console は作る人しか見ない
 
 Console は `F12` を押さないと出てきません。この道具の存在を知らない人にとっては、
@@ -29,40 +35,17 @@ Console は `F12` を押さないと出てきません。この道具の存在�
 
 値を使ってもらうには、ページの上に出す必要があります。
 
-## 出力先を置く
+## 出力先を置いて書き込む
 
-結果を書き込む場所を、ボタンの下に用意します。
+結果を書き込む場所をボタンの下に用意し、`console.log` をやめてそこに書き込みます。
 
-:::code[ボタンの `<p>` のすぐ下]{filepath=index.html offset=19}
-```html
-    <p>
-      入力した値：<span id="result"></span>
-    </p>
-```
-:::
+::diff{file="example/index.html"}
 
 `<span>` は中身が空です。ここに JavaScript から文字列を書き込みます。
 表示する場所を先に HTML で決めておき、中身だけをあとから差し替えます。
 
 この `<span>` にも `id` を付けました。入力欄・ボタンと同じで、JavaScript から取るためです。
 **何かを JavaScript から触りたければ、まず `id` を付ける**。第1章で繰り返しているのはこれだけです。
-
-## textContent で書き込む
-
-`console.log` をやめて、`<span>` に書き込みます。
-
-:::code[`<script>` の中]{filepath=index.html offset=25 newOffset=24}
-```js
-  const myInput = document.getElementById('myInput');
-  const showButton = document.getElementById('showButton');
-+ const result = document.getElementById('result');
-
-  showButton.addEventListener('click', () => {
--   console.log(myInput.value);
-+   result.textContent = myInput.value;
-  });
-```
-:::
 
 `textContent` に文字列を代入すると、その要素の中身がその文字列に置き換わります。
 `console.log(...)` が**出力する命令**だったのに対して、`textContent = ...` は
@@ -96,4 +79,10 @@ Console は `F12` を押さないと出てきません。この道具の存在�
 
 「表示」を押すと、`F12` を開かなくても画面に値が出れば成功です。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

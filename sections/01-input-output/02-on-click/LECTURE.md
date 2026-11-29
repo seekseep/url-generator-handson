@@ -19,6 +19,12 @@ title: ボタンを押したときに取り出す
 
 > **今回さわるファイル:** `index.html` にボタンを足す
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 読み込んだ瞬間に1回しか動かない
 
 前の節の `console.log(myInput.value)` は、`<script>` が読まれたその場で実行されます。
@@ -29,40 +35,14 @@ title: ボタンを押したときに取り出す
 ほしいのは下の形です。「押されたら読む」にするには、処理を**その場で実行する**のではなく、
 **ボタンに登録しておく**書き方に変えます。
 
-## ボタンを置く
+## ボタンを押したら読むようにする
 
-入力欄の下にボタンを足します。
+入力欄の下にボタンを置き、`<script>` の中身を「ボタンに処理を登録する」形に書き換えます。
 
-:::code[`<input>` の `<p>` のすぐ下]{filepath=index.html offset=15}
-```html
-    <p>
-      <button id="showButton">表示</button>
-    </p>
-```
-:::
+::diff{file="example/index.html"}
 
-ボタンにも `id` を付けました。入力欄と同じで、JavaScript から取るためです。
-
-保存して再読み込みすると、ボタンは出ますが押しても何も起きません。
-HTML にボタンを置いただけでは、押したときに何をするかが決まっていないからです。
-
-## クリックされたら動かす
-
-`<script>` の中身を書き換えます。
-
-:::code[`<script>` の中]{filepath=index.html offset=21 newOffset=25}
-```js
-  const myInput = document.getElementById('myInput');
-- console.log(myInput.value);
-+ const showButton = document.getElementById('showButton');
-+
-+ // ボタンが押されるたびに、そのときの入力値を読む。
-+ // 読み込み時に1回だけ読むのでは、入力し直した値を拾えない。
-+ showButton.addEventListener('click', () => {
-+   console.log(myInput.value);
-+ });
-```
-:::
+- ボタンにも `id` を付けて、入力欄と同じように JavaScript から取ります
+- HTML にボタンを置いただけでは、押しても何も起きません。押したときに何をするかを `<script>` で決めます
 
 `addEventListener` は、要素に対して「この出来事が起きたらこの処理を動かす」という対応を
 **登録**する命令です。3つの部分からできています。
@@ -102,4 +82,10 @@ HTML に直接書く書き方もあります。
 
 入力欄を書き換えて「表示」を押すたびに、そのときの値が Console に1行ずつ増えれば成功です。
 
-::codeview
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::
