@@ -1,7 +1,9 @@
 {
   "title": "URL生成ページを作るハンズオン",
   "description": "HTML と JavaScript だけで、入力欄から検索URLを組み立てるページを作る",
-  "category": "web",
+  "category": "system",
+  "level": 1,
+  "audience": "プログラミングをこれから始める人",
   "tags": [],
   "publishedAt": "2026-10-06",
   "visibility": "public",
