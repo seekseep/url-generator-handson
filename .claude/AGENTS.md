@@ -4,12 +4,13 @@
 
 URL生成ページを作るハンズオンの教材。HTML と JavaScript だけで、入力欄から検索URLを組み立てるページを作る。
 handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を使っている。
+サイトの部品と、`sections/` をページにする処理は、パッケージ [handson-kit](https://github.com/seekseep/handson-kit) にある。
 
 - 作るもの: 資料検索システムに値を渡す URL を、入力欄から組み立てて表示する 1 枚の `index.html`
 - スタック: 静的ブラウザ（ビルド・パッケージ管理なし）。Edge で開くだけで動く
 - 節の形は example 方式。動くコードは各節の `example/`（`index.html` と、受け取り側の `docs.html`）に置く。
   `::diff` は `::diff{file="example/index.html"}` のように `example/` から書く
-- 配布 ZIP を展開したときのフォルダ名は、どの節でも `url-generator/`（`site/scripts/build-downloads.mjs`）
+- 配布 ZIP を展開したときのフォルダ名は、どの節でも `url-generator/`（`site/astro.config.mjs` の `zipRoot`）
 
 ## 用語：章（セクション）と節（レクチャー）
 
@@ -41,7 +42,7 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 書き方の一覧は handson-builder の `references/conventions.md`。よく使うもの:
 
 - コードの変更は `::diff{file="src/main.js"}` で示す。前の節の同じファイルとの差分を実ファイルから生成する
-  （`site/scripts/libs/project-diff.mjs`）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
+  （handson-kit がする）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
   - `::diff` は先頭に「`src/main.js` を変更する」の見出しを自動で付ける（前の節に無ければ「作成する」、
     消したなら「削除する」）。本文に見出しと重なる文は書かない
   - 本文のコマンドが作ったファイルに手で書き足すときは、コマンドの直後のファイルを節の `generated/<file>` に置き、
@@ -58,7 +59,7 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 ```sh
 cd site
 pnpm install
-pnpm run dev      # http://localhost:4321（predev で previews / sync / downloads が走る）
+pnpm run dev      # http://localhost:4321（sections/ の変更もすぐ出る）
 pnpm run build    # 本番ビルド
 ```
 
@@ -67,7 +68,7 @@ pnpm run build    # 本番ビルド
 
 ## サイトへの公開ルール
 
-- frontmatter に `docs: true` を持つマークダウンだけが `site/scripts/sync-lectures.mjs` に拾われる
+- frontmatter に `docs: true` を持つマークダウンだけがサイトに載る
 - 文章は必ず `sections/` 側に書く。`site/src/content/docs/` は自動生成なので直接編集しない
-- 相対リンクは sync スクリプトが自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
+- 相対リンクは handson-kit が自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
   画像 → GitHub raw、`./project.zip` → その節の ZIP、`./start.zip` → 前の節の ZIP）
